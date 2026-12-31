@@ -37,38 +37,13 @@ value: aValueObject
 count: aCountInteger
 units: aTextureOrderedCollection [
 	|
-		components
 		bytes
 	|
 
-	components :=
-		Array
-			streamContents:
-			[ :stream |
-				aValueObject
-					openGLFlattenOn:	stream
-					components:	self shaderComponentCount.
-			].
-
-	components size = ( self shaderComponentCount * aCountInteger )
-		ifFalse:
-		[
-			Rudesheim OpenGL Native Error ArgumentTypeMismatch
-				signal:	self glslName , ' needs ' , ( self shaderComponentCount * aCountInteger ) printString , ' numbers'.
-		].
-
 	bytes :=
-		ByteArray
-			new:	components size * 4.
-
-	components
-		withIndexDo:
-		[ :each :index |
-			self
-				writeComponent:	each
-				into:	bytes
-				at:	( index - 1 ) * 4.
-		].
+		aValueObject
+			openGLUniformBytesRudesheim:	self
+			count:	aCountInteger.
 
 	aLocationInteger < 0
 		ifTrue:

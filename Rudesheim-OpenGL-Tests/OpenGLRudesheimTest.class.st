@@ -113,6 +113,32 @@ OpenGLRudesheimTest >> newTarget [
 		}.
 ]
 
+{ #category : 'building' }
+OpenGLRudesheimTest >> bytesOf: aColor [
+	|
+		bytes
+	|
+
+	bytes :=
+		ByteArray
+			new:	16.
+
+	{
+		aColor red.
+		aColor green.
+		aColor blue.
+		aColor alpha
+	}
+		withIndexDo:
+		[ :each :index |
+			bytes
+				float32AtOffset:	( index - 1 ) * 4
+				put:	each asFloat.
+		].
+
+	^ bytes.
+]
+
 { #category : 'running' }
 OpenGLRudesheimTest >> setUp [
 	super setUp.
@@ -798,4 +824,236 @@ OpenGLRudesheimTest >> testVerticesOutOfRange [
 				]
 				raise:	Rudesheim OpenGL Native Error VertexOutOfRange.
 		].
+]
+
+{ #category : 'tests' }
+OpenGLRudesheimTest >> testUniformBytesDrawnAgainAfterAChange [
+	"the same array, written into between draws, must reach the program"
+	|
+		program
+		target
+		points
+		tint
+	|
+
+	program := self newFillProgram.
+	target := self newTarget.
+
+	points :=
+		context
+			newGLBufferWith:
+			(
+				self
+					fullScreenPoints:	0
+			)
+			elementType:	TFBasicType float.
+
+	tint :=
+		self
+			bytesOf:	Color red.
+
+	target
+		draw:	Rudesheim OpenGL DrawMode Triangles
+		elements:
+		(
+			1
+				to:	6
+		)
+		program:	program
+		arguments:
+		{
+			tint.
+			points
+		}
+		state:	Rudesheim OpenGL RenderState new.
+
+	target
+		draw:	Rudesheim OpenGL DrawMode Triangles
+		elements:
+		(
+			1
+				to:	6
+		)
+		program:	program
+		arguments:
+		{
+			tint.
+			points
+		}
+		state:	Rudesheim OpenGL RenderState new.
+
+	self
+		assertPixelsOf:	target
+		are:	Color red.
+
+	tint
+		replaceFrom:	1
+		to:	16
+		with:
+		(
+			self
+				bytesOf:	Color green
+		).
+
+	target
+		draw:	Rudesheim OpenGL DrawMode Triangles
+		elements:
+		(
+			1
+				to:	6
+		)
+		program:	program
+		arguments:
+		{
+			tint.
+			points
+		}
+		state:	Rudesheim OpenGL RenderState new.
+
+	self
+		assertPixelsOf:	target
+		are:	Color green.
+
+	target
+		draw:	Rudesheim OpenGL DrawMode Triangles
+		elements:
+		(
+			1
+				to:	6
+		)
+		program:	program
+		arguments:
+		{
+			Color blue.
+			points
+		}
+		state:	Rudesheim OpenGL RenderState new.
+
+	target
+		draw:	Rudesheim OpenGL DrawMode Triangles
+		elements:
+		(
+			1
+				to:	6
+		)
+		program:	program
+		arguments:
+		{
+			tint.
+			points
+		}
+		state:	Rudesheim OpenGL RenderState new.
+
+	self
+		assertPixelsOf:	target
+		are:	Color green.
+]
+
+{ #category : 'tests' }
+OpenGLRudesheimTest >> testUniformBytesSentToEachProgram [
+	"a uniform belongs to its program, so another program still needs the bytes"
+	|
+		first
+		second
+		target
+		points
+		tint
+	|
+
+	first := self newFillProgram.
+	second := self newFillProgram.
+	target := self newTarget.
+
+	points :=
+		context
+			newGLBufferWith:
+			(
+				self
+					fullScreenPoints:	0
+			)
+			elementType:	TFBasicType float.
+
+	tint :=
+		self
+			bytesOf:	Color red.
+
+	target
+		draw:	Rudesheim OpenGL DrawMode Triangles
+		elements:
+		(
+			1
+				to:	6
+		)
+		program:	first
+		arguments:
+		{
+			tint.
+			points
+		}
+		state:	Rudesheim OpenGL RenderState new.
+
+	target
+		clearColor:	Color black
+		depth:	1.
+
+	target
+		draw:	Rudesheim OpenGL DrawMode Triangles
+		elements:
+		(
+			1
+				to:	6
+		)
+		program:	second
+		arguments:
+		{
+			tint.
+			points
+		}
+		state:	Rudesheim OpenGL RenderState new.
+
+	self
+		assertPixelsOf:	target
+		are:	Color red.
+]
+
+{ #category : 'tests' }
+OpenGLRudesheimTest >> testUniformBytesSizeMismatch [
+	|
+		program
+		target
+		points
+	|
+
+	program := self newFillProgram.
+	target := self newTarget.
+
+	points :=
+		context
+			newGLBufferWith:
+			(
+				self
+					fullScreenPoints:	0
+			)
+			elementType:	TFBasicType float.
+
+	self
+		should:
+		[
+			target
+				draw:	Rudesheim OpenGL DrawMode Triangles
+				elements:
+				(
+					1
+						to:	6
+				)
+				program:	program
+				arguments:
+				{
+					ByteArray
+						new:	12.
+					points
+				}
+				state:	Rudesheim OpenGL RenderState new.
+		]
+		raise:	Rudesheim OpenGL Native Error ArgumentTypeMismatch.
 ]

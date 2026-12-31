@@ -37,6 +37,8 @@ context releaseRudesheim.
 
 `arguments:` lists the uniforms first and then the attributes, in the order of `uniformTypes:` and `attributeTypes:`.
 
+A uniform also takes a `ByteArray` of packed 32 bit components (floats, or integers for integer types). It is sent as it is, and only when its contents differ from what the program already holds, so it suits large arrays such as bone palettes.
+
 ## Tests
 
 OS specific tests are in their own packages. Load the group `macos-tests` on macOS and `unix-tests` on Linux; `tests` holds the tests that run everywhere.
