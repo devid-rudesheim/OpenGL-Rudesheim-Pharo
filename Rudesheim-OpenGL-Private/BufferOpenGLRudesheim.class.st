@@ -11,6 +11,21 @@ Class {
 	#tag : 'Objects'
 }
 
+{ #category : 'namespace' }
+BufferOpenGLRudesheim class >> IndexRange [
+	^ IndexRangeOpenGLRudesheim.
+]
+
+{ #category : 'namespace' }
+BufferOpenGLRudesheim class >> MemberView [
+	^ MemberViewOpenGLRudesheim.
+]
+
+{ #category : 'namespace' }
+BufferOpenGLRudesheim class >> NormalizedView [
+	^ NormalizedViewOpenGLRudesheim.
+]
+
 { #category : 'instance creation' }
 BufferOpenGLRudesheim class >> context: aContextOpenGLRudesheim
 bytes: aDataByteArray
@@ -94,7 +109,7 @@ to: aStopInteger [
 				signal:	'after the buffer'.
 		].
 
-	^ IndexRangeOpenGLRudesheim
+	^ Rudesheim OpenGL Buffer IndexRange
 		buffer:	self
 		first:	aStartInteger - 1
 		count:	aStopInteger - aStartInteger + 1.
@@ -125,7 +140,7 @@ BufferOpenGLRudesheim >> member: anObject [
 		self elementType
 			memberAt:	anObject.
 
-	^ MemberViewOpenGLRudesheim
+	^ Rudesheim OpenGL Buffer MemberView
 		buffer:	self
 		offset:	member first
 		elementType:	member second.
@@ -133,13 +148,13 @@ BufferOpenGLRudesheim >> member: anObject [
 
 { #category : 'converting' }
 BufferOpenGLRudesheim >> normalized [
-	^ NormalizedViewOpenGLRudesheim
+	^ Rudesheim OpenGL Buffer NormalizedView
 		on:	self.
 ]
 
 { #category : 'drawing' }
 BufferOpenGLRudesheim >> openGLAttributeSourceRudesheim: aComponentCountInteger [
-	^ AttributeSourceOpenGLRudesheim
+	^ Rudesheim OpenGL AttributeSource
 		buffer:	self
 		offset:	0
 		stride:

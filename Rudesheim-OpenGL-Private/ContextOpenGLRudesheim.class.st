@@ -10,10 +10,15 @@ Class {
 	#tag : 'Objects'
 }
 
+{ #category : 'namespace' }
+ContextOpenGLRudesheim class >> Wrapped [
+	^ WrappedContextOpenGLRudesheim.
+]
+
 { #category : 'instance creation' }
 ContextOpenGLRudesheim class >> current [
 	"wraps the context that is current now, for example the one of a window"
-	^ WrappedContextOpenGLRudesheim basicNew
+	^ Rudesheim OpenGL Context Wrapped basicNew
 		setHandle:	OSPlatform current rudesheim openGL currentHandle;
 		yourself.
 ]
@@ -213,7 +218,7 @@ ContextOpenGLRudesheim >> setHandle: anExternalAddress [
 
 { #category : 'creating' }
 ContextOpenGLRudesheim >> windowFramebufferExtent: anExtentPoint [
-	^ WindowFramebufferOpenGLRudesheim
+	^ Rudesheim OpenGL Framebuffer Window
 		context:	self
 		extent:	anExtentPoint.
 ]

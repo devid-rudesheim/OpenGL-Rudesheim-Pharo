@@ -10,3 +10,8 @@ Class {
 LibraryNativeOpenGLRudesheim >> macLibraryName [
 	^ '/System/Library/Frameworks/OpenGL.framework/OpenGL'.
 ]
+
+{ #category : 'accessing' }
+LibraryNativeOpenGLRudesheim >> unixLibraryName [
+	^ 'libGL.so.1'.
+]

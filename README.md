@@ -1,6 +1,6 @@
 # OpenGL-Rudesheim-Pharo
 
-OpenGL for Pharo, structured like OpenCL-Rudesheim-Pharo. macOS only for now (OpenGL 2.1, GLSL 1.20).
+OpenGL for Pharo, structured like OpenCL-Rudesheim-Pharo. macOS (CGL) and Linux (EGL, surfaceless); Windows is not implemented yet. OpenGL 2.1, GLSL 1.20. On Linux, `Context current` wraps EGL contexts only, not GLX ones.
 
 ```smalltalk
 Metacello new
@@ -36,3 +36,7 @@ context releaseRudesheim.
 ```
 
 `arguments:` lists the uniforms first and then the attributes, in the order of `uniformTypes:` and `attributeTypes:`.
+
+## Tests
+
+OS specific tests are in their own packages. Load the group `macos-tests` on macOS and `unix-tests` on Linux; `tests` holds the tests that run everywhere.

@@ -520,24 +520,48 @@ OpenGLRudesheimTest >> testFramebufferIncomplete [
 { #category : 'tests' }
 OpenGLRudesheimTest >> testNamespace [
 	self
-		assert:	Rudesheim OpenGL
-		identicalTo:	OpenGLRudesheim.
+		assert:	Rudesheim OpenGL name
+		equals:	#OpenGLRudesheim.
 
 	self
-		assert:	Rudesheim OpenGL Context
-		identicalTo:	ContextOpenGLRudesheim.
+		assert:	Rudesheim OpenGL Context name
+		equals:	#ContextOpenGLRudesheim.
 
 	self
-		assert:	Rudesheim OpenGL Buffer
-		identicalTo:	BufferOpenGLRudesheim.
+		assert:	Rudesheim OpenGL Buffer name
+		equals:	#BufferOpenGLRudesheim.
 
 	self
-		assert:	Rudesheim OpenGL Framebuffer
-		identicalTo:	FramebufferOpenGLRudesheim.
+		assert:	Rudesheim OpenGL Framebuffer name
+		equals:	#FramebufferOpenGLRudesheim.
 
 	self
-		assert:	Rudesheim OpenGL Program
-		identicalTo:	ProgramOpenGLRudesheim.
+		assert:	Rudesheim OpenGL Program name
+		equals:	#ProgramOpenGLRudesheim.
+
+	self
+		assert:	Rudesheim OpenGL Shader name
+		equals:	#ShaderOpenGLRudesheim.
+
+	self
+		assert:	Rudesheim OpenGL Parameter name
+		equals:	#ParameterOpenGLRudesheim.
+
+	self
+		assert:	Rudesheim OpenGL AttributeSource name
+		equals:	#AttributeSourceOpenGLRudesheim.
+
+	self
+		assert:	Rudesheim OpenGL OS name
+		equals:	#OSOpenGLRudesheim.
+
+	self
+		assert:	Rudesheim OpenGL OS Mac name
+		equals:	#MacOSOpenGLRudesheim.
+
+	self
+		assert:	Rudesheim OpenGL OS Win name
+		equals:	#WinOpenGLRudesheim.
 ]
 
 { #category : 'tests' }

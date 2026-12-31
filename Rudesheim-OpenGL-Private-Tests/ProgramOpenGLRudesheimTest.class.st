@@ -24,7 +24,7 @@ ProgramOpenGLRudesheimTest >> testSource [
 	self
 		assert:
 		(
-			ProgramOpenGLRudesheim
+			Rudesheim OpenGL Program
 				source:	'void main() {}'
 				declarations:
 				{
