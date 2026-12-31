@@ -18,7 +18,7 @@ BaselineOfRudesheimOpenGL >> baseline: spec [
 				with:
 				[
 					spec
-						repository:	'github://devid-rudesheim/Kernel-Rudesheim-Pharo:main'.
+						repository:	'github://devid-rudesheim/Kernel-Rudesheim-Pharo:develop'.
 				];
 				package:	'Rudesheim-OpenGL-Private'
 				with:
