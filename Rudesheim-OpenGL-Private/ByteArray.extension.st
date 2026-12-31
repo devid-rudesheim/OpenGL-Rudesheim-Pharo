@@ -12,3 +12,26 @@ ByteArray >> openGLBytesRudesheim: aTypeObject [
 
 	^ self.
 ]
+
+{ #category : '*Rudesheim-OpenGL-Private' }
+ByteArray >> openGLSentValuesRudesheim [
+	"a copy, so writing into the same array later is seen as a change"
+	^
+	{
+		self copy
+	}.
+]
+
+{ #category : '*Rudesheim-OpenGL-Private' }
+ByteArray >> openGLUniformBytesRudesheim: aTypeObject
+count: aCountInteger [
+	"packed 32 bit components, sent as they are"
+	self size = ( aTypeObject shaderComponentCount * aCountInteger * 4 )
+		ifFalse:
+		[
+			Rudesheim OpenGL Native Error ArgumentTypeMismatch
+				signal:	aTypeObject glslName , ' needs ' , ( aTypeObject shaderComponentCount * aCountInteger * 4 ) printString , ' bytes'.
+		].
+
+	^ self.
+]
