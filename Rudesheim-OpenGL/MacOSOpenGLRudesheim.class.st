@@ -55,48 +55,16 @@ MacOSOpenGLRudesheim class >> destroy: anExternalAddress [
 MacOSOpenGLRudesheim class >> newOffscreenHandle [
 	|
 		functions
-		attributes
 		pixelFormat
-		count
 		handle
 		code
 	|
 
 	functions := Rudesheim OpenGL Native Functions.
 
-	"accelerated, 32 bit colour"
-	attributes :=
-		ByteArray
-			new:	16.
-
-	#( 73 8 32 0 )
-		withIndexDo:
-		[ :each :index |
-			attributes
-				int32AtOffset:	( index - 1 ) * 4
-				put:	each.
-		].
-
 	pixelFormat :=
-		ByteArray
-			new:	8.
-
-	count :=
-		ByteArray
-			new:	4.
-
-	code :=
-		functions
-			choosePixelFormat:	attributes
-			format:	pixelFormat
-			count:	count.
-
-	code = 0
-		ifFalse:
-		[
-			Rudesheim OpenGL Native Error ContextCreationFailed
-				signal:	'choose pixel format: ' , code printString.
-		].
+		self
+			newPixelFormatFrom:	self pixelFormatAttributes.
 
 	handle :=
 		ByteArray
@@ -104,30 +72,14 @@ MacOSOpenGLRudesheim class >> newOffscreenHandle [
 	[
 		code :=
 			functions
-				createContext:
-				(
-					ExternalAddress
-						fromAddress:
-						(
-							pixelFormat
-								unsignedLongLongAt:	1
-						)
-				)
+				createContext:	pixelFormat
 				share:	ExternalAddress null
 				handle:	handle.
 	]
 		ensure:
 		[
 			functions
-				destroyPixelFormat:
-				(
-					ExternalAddress
-						fromAddress:
-						(
-							pixelFormat
-								unsignedLongLongAt:	1
-						)
-				).
+				destroyPixelFormat:	pixelFormat.
 		].
 
 	code = 0
@@ -143,4 +95,69 @@ MacOSOpenGLRudesheim class >> newOffscreenHandle [
 			handle
 				unsignedLongLongAt:	1
 		).
+]
+
+{ #category : 'invoking' }
+MacOSOpenGLRudesheim class >> newPixelFormatFrom: anAttributesSequenceableCollection [
+	"the first of the attributes that this machine can satisfy"
+	|
+		pixelFormat
+		count
+	|
+
+	pixelFormat :=
+		ByteArray
+			new:	8.
+
+	count :=
+		ByteArray
+			new:	4.
+
+	anAttributesSequenceableCollection
+		do:
+		[ :each |
+			|
+				attributes
+			|
+
+			attributes :=
+				ByteArray
+					new:	each size * 4.
+
+			each
+				withIndexDo:
+				[ :eachValue :index |
+					attributes
+						int32AtOffset:	( index - 1 ) * 4
+						put:	eachValue.
+				].
+
+			Rudesheim OpenGL Native Functions
+				choosePixelFormat:	attributes
+				format:	pixelFormat
+				count:	count.
+
+			(
+				pixelFormat
+					unsignedLongLongAt:	1
+			) = 0
+				ifFalse:
+				[
+					^ ExternalAddress
+						fromAddress:
+						(
+							pixelFormat
+								unsignedLongLongAt:	1
+						).
+				].
+		].
+
+	^ Rudesheim OpenGL Native Error ContextCreationFailed
+		signal:	'no pixel format'.
+]
+
+{ #category : 'instance creation' }
+MacOSOpenGLRudesheim class >> pixelFormatAttributes [
+	"32 bit colour: accelerated, or else any renderer, for example the software one of a virtual machine"
+	^ #( #(73 8 32 0) #(8 32 0) ).
 ]

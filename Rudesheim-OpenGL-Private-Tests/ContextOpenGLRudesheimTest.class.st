@@ -6,6 +6,29 @@ Class {
 }
 
 { #category : 'tests' }
+ContextOpenGLRudesheimTest >> testIsCurrent [
+	|
+		other
+	|
+
+	self
+		assert:	self context isCurrent.
+
+	other := Rudesheim OpenGL Context offscreen.
+	[
+		self
+			deny:	self context isCurrent.
+
+		self
+			assert:	other isCurrent.
+	]
+		ensure:
+		[
+			other releaseRudesheim.
+		].
+]
+
+{ #category : 'tests' }
 ContextOpenGLRudesheimTest >> testRelease [
 	self context releaseRudesheim.
 

@@ -6,7 +6,7 @@ Class {
 }
 
 { #category : 'baselines' }
-BaselineOfRudesheimOpenGL class >> baseline: spec [
+BaselineOfRudesheimOpenGL >> baseline: spec [
 	<baseline>
 
 	spec

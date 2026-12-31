@@ -83,6 +83,13 @@ HandleNativeOpenGLRudesheim >> name [
 				signal:	'the context has been released'.
 		].
 
+	self context isCurrent
+		ifFalse:
+		[
+			Rudesheim OpenGL Native Error ForeignContext
+				signal:	self class name , ' belongs to another context'.
+		].
+
 	^ self names first.
 ]
 
@@ -100,7 +107,7 @@ HandleNativeOpenGLRudesheim >> releaseRudesheim [
 		].
 
 	FFIExternalResourceManager uniqueInstance
-		removeResource:	self.
+		removeResourceOpenGLRudesheim:	self.
 
 	self context deletions
 		nextPut:
