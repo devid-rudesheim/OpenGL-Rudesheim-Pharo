@@ -7,6 +7,16 @@ Class {
 }
 
 { #category : 'namespace' }
+NativeOpenGLRudesheim class >> EGLFunctions [
+	^ EGLFunctionsNativeOpenGLRudesheim.
+]
+
+{ #category : 'namespace' }
+NativeOpenGLRudesheim class >> EGLLibrary [
+	^ EGLLibraryNativeOpenGLRudesheim.
+]
+
+{ #category : 'namespace' }
 NativeOpenGLRudesheim class >> Error [
 	^ ErrorNativeOpenGLRudesheim.
 ]

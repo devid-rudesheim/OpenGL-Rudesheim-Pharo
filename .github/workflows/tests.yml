@@ -9,17 +9,29 @@ on:
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
+        os: [ macos-latest, ubuntu-latest ]
         smalltalk: [ Pharo64-13 ]
-    name: ${{ matrix.smalltalk }}
+        include:
+          - os: macos-latest
+            ston: .smalltalk.ston
+          - os: ubuntu-latest
+            ston: .smalltalk.linux.ston
+    name: ${{ matrix.smalltalk }} on ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+      - name: Install Mesa (EGL and OpenGL)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri
+        shell: bash
       - uses: hpi-swa/setup-smalltalkCI@v1
         with:
           smalltalk-image: ${{ matrix.smalltalk }}
-      - run: smalltalkci -s ${{ matrix.smalltalk }}
+      - run: smalltalkci -s ${{ matrix.smalltalk }} ${{ matrix.ston }}
         shell: bash
         timeout-minutes: 15

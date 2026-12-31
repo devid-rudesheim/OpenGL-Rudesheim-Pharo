@@ -11,3 +11,10 @@ LibraryNativeOpenGLRudesheimTest >> testMacLibraryName [
 		assert:	Rudesheim OpenGL Native Library uniqueInstance macLibraryName asFileReference parent basename
 		equals:	'OpenGL.framework'.
 ]
+
+{ #category : 'tests' }
+LibraryNativeOpenGLRudesheimTest >> testUnixLibraryName [
+	self
+		assert:	Rudesheim OpenGL Native Library uniqueInstance unixLibraryName
+		equals:	'libGL.so.1'.
+]

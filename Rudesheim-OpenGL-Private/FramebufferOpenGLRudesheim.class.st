@@ -11,6 +11,11 @@ Class {
 	#tag : 'Objects'
 }
 
+{ #category : 'namespace' }
+FramebufferOpenGLRudesheim class >> Window [
+	^ WindowFramebufferOpenGLRudesheim.
+]
+
 { #category : 'instance creation' }
 FramebufferOpenGLRudesheim class >> context: aContextOpenGLRudesheim
 colors: aColorsSequenceableCollection

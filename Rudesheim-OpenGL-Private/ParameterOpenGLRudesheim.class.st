@@ -11,6 +11,16 @@ Class {
 	#tag : 'Parameters'
 }
 
+{ #category : 'namespace' }
+ParameterOpenGLRudesheim class >> Attribute [
+	^ AttributeOpenGLRudesheim.
+]
+
+{ #category : 'namespace' }
+ParameterOpenGLRudesheim class >> Uniform [
+	^ UniformOpenGLRudesheim.
+]
+
 { #category : 'instance creation' }
 ParameterOpenGLRudesheim class >> elementType: aTypeObject
 name: aNameString
@@ -32,7 +42,7 @@ units: aTextureOrderedCollection [
 
 { #category : 'converting' }
 ParameterOpenGLRudesheim >> asAttribute [
-	^ AttributeOpenGLRudesheim
+	^ Rudesheim OpenGL Parameter Attribute
 		elementType:	self elementType
 		name:	self name
 		count:	self count.
@@ -40,7 +50,7 @@ ParameterOpenGLRudesheim >> asAttribute [
 
 { #category : 'converting' }
 ParameterOpenGLRudesheim >> asUniform [
-	^ UniformOpenGLRudesheim
+	^ Rudesheim OpenGL Parameter Uniform
 		elementType:	self elementType
 		name:	self name
 		count:	self count.

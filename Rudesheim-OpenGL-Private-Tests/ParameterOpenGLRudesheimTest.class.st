@@ -17,11 +17,11 @@ ParameterOpenGLRudesheimTest >> testConversion [
 
 	self
 		assert:	parameter asAttribute class
-		identicalTo:	AttributeOpenGLRudesheim.
+		identicalTo:	Rudesheim OpenGL Parameter Attribute.
 
 	self
 		assert:	parameter asUniform class
-		identicalTo:	UniformOpenGLRudesheim.
+		identicalTo:	Rudesheim OpenGL Parameter Uniform.
 
 	self
 		assert:	parameter count
@@ -50,4 +50,15 @@ ParameterOpenGLRudesheimTest >> testDeclaration [
 						lf.
 				]
 		).
+]
+
+{ #category : 'tests' }
+ParameterOpenGLRudesheimTest >> testNamespace [
+	self
+		assert:	Rudesheim OpenGL Parameter Attribute name
+		equals:	#AttributeOpenGLRudesheim.
+
+	self
+		assert:	Rudesheim OpenGL Parameter Uniform name
+		equals:	#UniformOpenGLRudesheim.
 ]

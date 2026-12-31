@@ -20,7 +20,7 @@ TShaderTypeOpenGLRudesheim classSide >> named: aNameString [
 { #category : 'declaring' }
 TShaderTypeOpenGLRudesheim classSide >> named: aNameString
 count: aCountInteger [
-	^ ParameterOpenGLRudesheim
+	^ Rudesheim OpenGL Parameter
 		elementType:	self
 		name:	aNameString
 		count:	aCountInteger.

@@ -44,10 +44,26 @@ BaselineOfRudesheimOpenGL >> baseline: spec [
 					spec
 						requires:	#( 'Rudesheim-OpenGL' ).
 				];
+				package:	'Rudesheim-OpenGL-MacOS-Private-Tests'
+				with:
+				[
+					spec
+						requires:	#( 'Rudesheim-OpenGL-Private-Tests' ).
+				];
+				package:	'Rudesheim-OpenGL-Unix-Private-Tests'
+				with:
+				[
+					spec
+						requires:	#( 'Rudesheim-OpenGL-Private-Tests' ).
+				];
 				group:	#core
 				with:	#( 'Rudesheim-OpenGL-Private' 'Rudesheim-OpenGL' );
 				group:	#tests
 				with:	#( 'Rudesheim-OpenGL-Private-Tests' 'Rudesheim-OpenGL-Tests' );
+				group:	'macos-tests'
+				with:	#( #tests 'Rudesheim-OpenGL-MacOS-Private-Tests' );
+				group:	'unix-tests'
+				with:	#( #tests 'Rudesheim-OpenGL-Unix-Private-Tests' );
 				group:	#default
 				with:	#( #core ).
 		].

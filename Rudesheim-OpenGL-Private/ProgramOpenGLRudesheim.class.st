@@ -59,7 +59,7 @@ attributeTypes: anAttributesSequenceableCollection [
 		shaders
 			add:
 			(
-				ShaderOpenGLRudesheim
+				Rudesheim OpenGL Shader
 					context:	aContextOpenGLRudesheim
 					kind:	35633
 					source:
@@ -80,7 +80,7 @@ attributeTypes: anAttributesSequenceableCollection [
 		shaders
 			add:
 			(
-				ShaderOpenGLRudesheim
+				Rudesheim OpenGL Shader
 					context:	aContextOpenGLRudesheim
 					kind:	35632
 					source:

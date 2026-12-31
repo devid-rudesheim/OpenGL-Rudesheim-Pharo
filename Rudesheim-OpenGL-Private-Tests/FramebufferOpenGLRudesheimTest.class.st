@@ -277,6 +277,13 @@ FramebufferOpenGLRudesheimTest >> testForeignSampler [
 ]
 
 { #category : 'tests' }
+FramebufferOpenGLRudesheimTest >> testNamespace [
+	self
+		assert:	Rudesheim OpenGL Framebuffer Window name
+		equals:	#WindowFramebufferOpenGLRudesheim.
+]
+
+{ #category : 'tests' }
 FramebufferOpenGLRudesheimTest >> testTwoColors [
 	|
 		first

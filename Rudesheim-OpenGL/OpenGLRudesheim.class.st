@@ -7,6 +7,11 @@ Class {
 }
 
 { #category : 'namespace' }
+OpenGLRudesheim class >> AttributeSource [
+	^ AttributeSourceOpenGLRudesheim.
+]
+
+{ #category : 'namespace' }
 OpenGLRudesheim class >> Buffer [
 	^ BufferOpenGLRudesheim.
 ]
@@ -47,6 +52,11 @@ OpenGLRudesheim class >> OS [
 ]
 
 { #category : 'namespace' }
+OpenGLRudesheim class >> Parameter [
+	^ ParameterOpenGLRudesheim.
+]
+
+{ #category : 'namespace' }
 OpenGLRudesheim class >> Program [
 	^ ProgramOpenGLRudesheim.
 ]
@@ -59,6 +69,11 @@ OpenGLRudesheim class >> RenderState [
 { #category : 'namespace' }
 OpenGLRudesheim class >> Renderbuffer [
 	^ RenderbufferOpenGLRudesheim.
+]
+
+{ #category : 'namespace' }
+OpenGLRudesheim class >> Shader [
+	^ ShaderOpenGLRudesheim.
 ]
 
 { #category : 'namespace' }

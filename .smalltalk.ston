@@ -2,12 +2,12 @@ SmalltalkCISpec {
   #loading : [
     SCIMetacelloLoadSpec {
       #baseline : 'RudesheimOpenGL',
-      #load : [ 'tests' ]
+      #load : [ 'macos-tests' ]
     }
   ],
   #testing : {
     #include : {
-      #packages : [ 'Rudesheim-OpenGL-Tests', 'Rudesheim-OpenGL-Private-Tests' ]
+      #packages : [ 'Rudesheim-OpenGL-Tests', 'Rudesheim-OpenGL-Private-Tests', 'Rudesheim-OpenGL-MacOS-Private-Tests' ]
     }
   }
 }

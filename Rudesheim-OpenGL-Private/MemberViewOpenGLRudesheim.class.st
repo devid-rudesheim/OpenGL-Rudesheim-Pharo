@@ -34,7 +34,7 @@ MemberViewOpenGLRudesheim >> elementType [
 
 { #category : 'converting' }
 MemberViewOpenGLRudesheim >> normalized [
-	^ NormalizedViewOpenGLRudesheim
+	^ Rudesheim OpenGL Buffer NormalizedView
 		on:	self.
 ]
 
@@ -52,7 +52,7 @@ MemberViewOpenGLRudesheim >> openGLAttributeSourceRudesheim: aComponentCountInte
 				signal:	'the member has ' , self elementType componentCount printString , ' values'.
 		].
 
-	^ AttributeSourceOpenGLRudesheim
+	^ Rudesheim OpenGL AttributeSource
 		buffer:	self buffer
 		offset:	self offset
 		stride:	self buffer elementType byteSize
