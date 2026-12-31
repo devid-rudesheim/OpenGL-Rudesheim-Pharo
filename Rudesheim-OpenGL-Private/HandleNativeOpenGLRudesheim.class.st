@@ -107,7 +107,7 @@ HandleNativeOpenGLRudesheim >> releaseRudesheim [
 		].
 
 	FFIExternalResourceManager uniqueInstance
-		removeResourceOpenGLRudesheim:	self.
+		removeResourceRudesheim:	self.
 
 	self context deletions
 		nextPut:
