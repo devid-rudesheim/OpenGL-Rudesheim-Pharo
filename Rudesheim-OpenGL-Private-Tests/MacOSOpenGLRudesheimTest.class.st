@@ -7,6 +7,12 @@ Class {
 
 { #category : 'tests' }
 MacOSOpenGLRudesheimTest >> testCurrentHandle [
+	OSPlatform current isMacOS
+		ifFalse:
+		[
+			^ self skip.
+		].
+
 	self
 		deny:	MacOSOpenGLRudesheim currentHandle isNull.
 ]
@@ -16,6 +22,12 @@ MacOSOpenGLRudesheimTest >> testPixelFormatFallsBackToTheNextAttributes [
 	|
 		pixelFormat
 	|
+
+	OSPlatform current isMacOS
+		ifFalse:
+		[
+			^ self skip.
+		].
 
 	pixelFormat :=
 		MacOSOpenGLRudesheim
@@ -30,6 +42,12 @@ MacOSOpenGLRudesheimTest >> testPixelFormatFallsBackToTheNextAttributes [
 
 { #category : 'tests' }
 MacOSOpenGLRudesheimTest >> testPixelFormatWithoutAvailableAttributes [
+	OSPlatform current isMacOS
+		ifFalse:
+		[
+			^ self skip.
+		].
+
 	self
 		should:
 		[

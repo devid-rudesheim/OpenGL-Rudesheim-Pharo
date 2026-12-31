@@ -6,11 +6,76 @@ Class {
 }
 
 { #category : 'tests' }
-OSOpenGLRudesheimTest >> testUnsupportedPlatform [
+OSOpenGLRudesheimTest >> testActivateWithoutContext [
+	OSPlatform current isUnix
+		ifFalse:
+		[
+			^ self skip.
+		].
+
 	self
 		should:
 		[
-			OSOpenGLRudesheim newOffscreenHandle.
+			OSOpenGLRudesheim
+				activate:	ExternalAddress null.
 		]
-		raise:	Rudesheim OpenGL Native Error NotSupported.
+		raise:	Rudesheim OpenGL Native Error ContextCreationFailed.
+]
+
+{ #category : 'tests' }
+OSOpenGLRudesheimTest >> testCurrentHandle [
+	OSPlatform current isUnix
+		ifFalse:
+		[
+			^ self skip.
+		].
+
+	self
+		assert:	OSOpenGLRudesheim currentHandle
+		equals:	self context handles first.
+]
+
+{ #category : 'tests' }
+OSOpenGLRudesheimTest >> testDestroyOfTheCurrentContext [
+	|
+		handle
+	|
+
+	OSPlatform current isUnix
+		ifFalse:
+		[
+			^ self skip.
+		].
+
+	handle := OSOpenGLRudesheim newOffscreenHandle.
+
+	OSOpenGLRudesheim
+		activate:	handle.
+
+	OSOpenGLRudesheim
+		destroy:	handle.
+
+	self
+		assert:	OSOpenGLRudesheim currentHandle isNull.
+]
+
+{ #category : 'tests' }
+OSOpenGLRudesheimTest >> testNewOffscreenHandle [
+	|
+		handle
+	|
+
+	OSPlatform current isUnix
+		ifFalse:
+		[
+			^ self skip.
+		].
+
+	handle := OSOpenGLRudesheim newOffscreenHandle.
+
+	self
+		deny:	handle isNull.
+
+	OSOpenGLRudesheim
+		destroy:	handle.
 ]

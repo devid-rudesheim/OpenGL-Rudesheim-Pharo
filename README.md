@@ -1,6 +1,6 @@
 # OpenGL-Rudesheim-Pharo
 
-OpenGL for Pharo, structured like OpenCL-Rudesheim-Pharo. macOS only for now (OpenGL 2.1, GLSL 1.20).
+OpenGL for Pharo, structured like OpenCL-Rudesheim-Pharo. macOS (CGL) and Linux (EGL, surfaceless); Windows is not implemented yet. OpenGL 2.1, GLSL 1.20. On Linux, `Context current` wraps EGL contexts only, not GLX ones.
 
 ```smalltalk
 Metacello new
