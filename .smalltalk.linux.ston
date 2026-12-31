@@ -1,0 +1,13 @@
+SmalltalkCISpec {
+  #loading : [
+    SCIMetacelloLoadSpec {
+      #baseline : 'RudesheimOpenGL',
+      #load : [ 'unix-tests' ]
+    }
+  ],
+  #testing : {
+    #include : {
+      #packages : [ 'Rudesheim-OpenGL-Tests', 'Rudesheim-OpenGL-Private-Tests', 'Rudesheim-OpenGL-Unix-Private-Tests' ]
+    }
+  }
+}

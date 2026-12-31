@@ -1,18 +1,12 @@
 Class {
 	#name : 'MacOSOpenGLRudesheimTest',
 	#superclass : 'BasicOpenGLRudesheimTest',
-	#category : 'Rudesheim-OpenGL-Private-Tests',
-	#package : 'Rudesheim-OpenGL-Private-Tests'
+	#category : 'Rudesheim-OpenGL-MacOS-Private-Tests',
+	#package : 'Rudesheim-OpenGL-MacOS-Private-Tests'
 }
 
 { #category : 'tests' }
 MacOSOpenGLRudesheimTest >> testCurrentHandle [
-	OSPlatform current isMacOS
-		ifFalse:
-		[
-			^ self skip.
-		].
-
 	self
 		deny:	MacOSOpenGLRudesheim currentHandle isNull.
 ]
@@ -22,12 +16,6 @@ MacOSOpenGLRudesheimTest >> testPixelFormatFallsBackToTheNextAttributes [
 	|
 		pixelFormat
 	|
-
-	OSPlatform current isMacOS
-		ifFalse:
-		[
-			^ self skip.
-		].
 
 	pixelFormat :=
 		MacOSOpenGLRudesheim
@@ -42,12 +30,6 @@ MacOSOpenGLRudesheimTest >> testPixelFormatFallsBackToTheNextAttributes [
 
 { #category : 'tests' }
 MacOSOpenGLRudesheimTest >> testPixelFormatWithoutAvailableAttributes [
-	OSPlatform current isMacOS
-		ifFalse:
-		[
-			^ self skip.
-		].
-
 	self
 		should:
 		[

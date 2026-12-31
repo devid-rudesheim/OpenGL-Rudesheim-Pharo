@@ -1,18 +1,12 @@
 Class {
 	#name : 'OSOpenGLRudesheimTest',
 	#superclass : 'BasicOpenGLRudesheimTest',
-	#category : 'Rudesheim-OpenGL-Private-Tests',
-	#package : 'Rudesheim-OpenGL-Private-Tests'
+	#category : 'Rudesheim-OpenGL-Unix-Private-Tests',
+	#package : 'Rudesheim-OpenGL-Unix-Private-Tests'
 }
 
 { #category : 'tests' }
 OSOpenGLRudesheimTest >> testActivateWithoutContext [
-	OSPlatform current isUnix
-		ifFalse:
-		[
-			^ self skip.
-		].
-
 	self
 		should:
 		[
@@ -24,12 +18,6 @@ OSOpenGLRudesheimTest >> testActivateWithoutContext [
 
 { #category : 'tests' }
 OSOpenGLRudesheimTest >> testCurrentHandle [
-	OSPlatform current isUnix
-		ifFalse:
-		[
-			^ self skip.
-		].
-
 	self
 		assert:	OSOpenGLRudesheim currentHandle
 		equals:	self context handles first.
@@ -40,12 +28,6 @@ OSOpenGLRudesheimTest >> testDestroyOfTheCurrentContext [
 	|
 		handle
 	|
-
-	OSPlatform current isUnix
-		ifFalse:
-		[
-			^ self skip.
-		].
 
 	handle := OSOpenGLRudesheim newOffscreenHandle.
 
@@ -64,12 +46,6 @@ OSOpenGLRudesheimTest >> testNewOffscreenHandle [
 	|
 		handle
 	|
-
-	OSPlatform current isUnix
-		ifFalse:
-		[
-			^ self skip.
-		].
 
 	handle := OSOpenGLRudesheim newOffscreenHandle.
 

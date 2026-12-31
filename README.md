@@ -36,3 +36,7 @@ context releaseRudesheim.
 ```
 
 `arguments:` lists the uniforms first and then the attributes, in the order of `uniformTypes:` and `attributeTypes:`.
+
+## Tests
+
+OS specific tests are in their own packages. Load the group `macos-tests` on macOS and `unix-tests` on Linux; `tests` holds the tests that run everywhere.
