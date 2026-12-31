@@ -8,66 +8,66 @@ Class {
 { #category : 'tests' }
 ErrorNativeOpenGLRudesheimTest >> testNamespace [
 	self
-		assert:	Rudesheim OpenGL Native Error ArgumentCountMismatch
-		identicalTo:	ArgumentCountMismatchOpenGLRudesheim.
+		assert:	Rudesheim OpenGL Native Error ArgumentCountMismatch name
+		equals:	#ArgumentCountMismatchOpenGLRudesheim.
 
 	self
-		assert:	Rudesheim OpenGL Native Error ArgumentTypeMismatch
-		identicalTo:	ArgumentTypeMismatchOpenGLRudesheim.
+		assert:	Rudesheim OpenGL Native Error ArgumentTypeMismatch name
+		equals:	#ArgumentTypeMismatchOpenGLRudesheim.
 
 	self
-		assert:	Rudesheim OpenGL Native Error BufferTransferFailed
-		identicalTo:	BufferTransferFailedOpenGLRudesheim.
+		assert:	Rudesheim OpenGL Native Error BufferTransferFailed name
+		equals:	#BufferTransferFailedOpenGLRudesheim.
 
 	self
-		assert:	Rudesheim OpenGL Native Error ContextCreationFailed
-		identicalTo:	ContextCreationFailedOpenGLRudesheim.
+		assert:	Rudesheim OpenGL Native Error ContextCreationFailed name
+		equals:	#ContextCreationFailedOpenGLRudesheim.
 
 	self
-		assert:	Rudesheim OpenGL Native Error DrawFailed
-		identicalTo:	DrawFailedOpenGLRudesheim.
+		assert:	Rudesheim OpenGL Native Error DrawFailed name
+		equals:	#DrawFailedOpenGLRudesheim.
 
 	self
-		assert:	Rudesheim OpenGL Native Error FramebufferIncomplete
-		identicalTo:	FramebufferIncompleteOpenGLRudesheim.
+		assert:	Rudesheim OpenGL Native Error FramebufferIncomplete name
+		equals:	#FramebufferIncompleteOpenGLRudesheim.
 
 	self
-		assert:	Rudesheim OpenGL Native Error FramebufferReadFailed
-		identicalTo:	FramebufferReadFailedOpenGLRudesheim.
+		assert:	Rudesheim OpenGL Native Error FramebufferReadFailed name
+		equals:	#FramebufferReadFailedOpenGLRudesheim.
 
 	self
-		assert:	Rudesheim OpenGL Native Error NotSupported
-		identicalTo:	NotSupportedOpenGLRudesheim.
+		assert:	Rudesheim OpenGL Native Error NotSupported name
+		equals:	#NotSupportedOpenGLRudesheim.
 
 	self
-		assert:	Rudesheim OpenGL Native Error ProgramCreationFailed
-		identicalTo:	ProgramCreationFailedOpenGLRudesheim.
+		assert:	Rudesheim OpenGL Native Error ProgramCreationFailed name
+		equals:	#ProgramCreationFailedOpenGLRudesheim.
 
 	self
-		assert:	Rudesheim OpenGL Native Error ProgramLinkFailed
-		identicalTo:	ProgramLinkFailedOpenGLRudesheim.
+		assert:	Rudesheim OpenGL Native Error ProgramLinkFailed name
+		equals:	#ProgramLinkFailedOpenGLRudesheim.
 
 	self
-		assert:	Rudesheim OpenGL Native Error ShaderCreationFailed
-		identicalTo:	ShaderCreationFailedOpenGLRudesheim.
+		assert:	Rudesheim OpenGL Native Error ShaderCreationFailed name
+		equals:	#ShaderCreationFailedOpenGLRudesheim.
 
 	self
-		assert:	Rudesheim OpenGL Native Error ReleasedObject
-		identicalTo:	ReleasedObjectOpenGLRudesheim.
+		assert:	Rudesheim OpenGL Native Error ReleasedObject name
+		equals:	#ReleasedObjectOpenGLRudesheim.
 
 	self
-		assert:	Rudesheim OpenGL Native Error ShaderCompileFailed
-		identicalTo:	ShaderCompileFailedOpenGLRudesheim.
+		assert:	Rudesheim OpenGL Native Error ShaderCompileFailed name
+		equals:	#ShaderCompileFailedOpenGLRudesheim.
 
 	self
-		assert:	Rudesheim OpenGL Native Error TextureCreationFailed
-		identicalTo:	TextureCreationFailedOpenGLRudesheim.
+		assert:	Rudesheim OpenGL Native Error TextureCreationFailed name
+		equals:	#TextureCreationFailedOpenGLRudesheim.
 
 	self
-		assert:	Rudesheim OpenGL Native Error BufferCreationFailed
-		identicalTo:	BufferCreationFailedOpenGLRudesheim.
+		assert:	Rudesheim OpenGL Native Error BufferCreationFailed name
+		equals:	#BufferCreationFailedOpenGLRudesheim.
 
 	self
-		assert:	Rudesheim OpenGL Native Error VertexOutOfRange
-		identicalTo:	VertexOutOfRangeOpenGLRudesheim.
+		assert:	Rudesheim OpenGL Native Error VertexOutOfRange name
+		equals:	#VertexOutOfRangeOpenGLRudesheim.
 ]

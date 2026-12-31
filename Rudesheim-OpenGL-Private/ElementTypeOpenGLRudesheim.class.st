@@ -42,6 +42,11 @@ ElementTypeOpenGLRudesheim class >> Sampler2D [
 ]
 
 { #category : 'namespace' }
+ElementTypeOpenGLRudesheim class >> Structure [
+	^ StructureElementTypeOpenGLRudesheim.
+]
+
+{ #category : 'namespace' }
 ElementTypeOpenGLRudesheim class >> UInt16 [
 	^ UInt16ElementTypeOpenGLRudesheim.
 ]

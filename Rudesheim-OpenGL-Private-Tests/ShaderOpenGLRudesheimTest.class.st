@@ -12,7 +12,7 @@ ShaderOpenGLRudesheimTest >> testCompile [
 	|
 
 	shader :=
-		ShaderOpenGLRudesheim
+		Rudesheim OpenGL Shader
 			context:	self context
 			kind:	35633
 			source:	'void main() { gl_Position = vec4( 0.0 ); }'.

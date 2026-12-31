@@ -8,54 +8,58 @@ Class {
 { #category : 'tests' }
 ElementTypeOpenGLRudesheimTest >> testNamespace [
 	self
-		assert:	Rudesheim OpenGL ElementType Double
-		identicalTo:	DoubleElementTypeOpenGLRudesheim.
+		assert:	Rudesheim OpenGL ElementType Double name
+		equals:	#DoubleElementTypeOpenGLRudesheim.
 
 	self
-		assert:	Rudesheim OpenGL ElementType Float
-		identicalTo:	FloatElementTypeOpenGLRudesheim.
+		assert:	Rudesheim OpenGL ElementType Float name
+		equals:	#FloatElementTypeOpenGLRudesheim.
 
 	self
-		assert:	Rudesheim OpenGL ElementType Matrix4x4
-		identicalTo:	Matrix4x4ElementTypeOpenGLRudesheim.
+		assert:	Rudesheim OpenGL ElementType Matrix4x4 name
+		equals:	#Matrix4x4ElementTypeOpenGLRudesheim.
 
 	self
-		assert:	Rudesheim OpenGL ElementType Sampler2D
-		identicalTo:	Sampler2DElementTypeOpenGLRudesheim.
+		assert:	Rudesheim OpenGL ElementType Sampler2D name
+		equals:	#Sampler2DElementTypeOpenGLRudesheim.
 
 	self
-		assert:	Rudesheim OpenGL ElementType SInt16
-		identicalTo:	SInt16ElementTypeOpenGLRudesheim.
+		assert:	Rudesheim OpenGL ElementType SInt16 name
+		equals:	#SInt16ElementTypeOpenGLRudesheim.
 
 	self
-		assert:	Rudesheim OpenGL ElementType SInt32
-		identicalTo:	SInt32ElementTypeOpenGLRudesheim.
+		assert:	Rudesheim OpenGL ElementType SInt32 name
+		equals:	#SInt32ElementTypeOpenGLRudesheim.
 
 	self
-		assert:	Rudesheim OpenGL ElementType SInt8
-		identicalTo:	SInt8ElementTypeOpenGLRudesheim.
+		assert:	Rudesheim OpenGL ElementType SInt8 name
+		equals:	#SInt8ElementTypeOpenGLRudesheim.
 
 	self
-		assert:	Rudesheim OpenGL ElementType UInt16
-		identicalTo:	UInt16ElementTypeOpenGLRudesheim.
+		assert:	Rudesheim OpenGL ElementType UInt16 name
+		equals:	#UInt16ElementTypeOpenGLRudesheim.
 
 	self
-		assert:	Rudesheim OpenGL ElementType UInt32
-		identicalTo:	UInt32ElementTypeOpenGLRudesheim.
+		assert:	Rudesheim OpenGL ElementType UInt32 name
+		equals:	#UInt32ElementTypeOpenGLRudesheim.
 
 	self
-		assert:	Rudesheim OpenGL ElementType UInt8
-		identicalTo:	UInt8ElementTypeOpenGLRudesheim.
+		assert:	Rudesheim OpenGL ElementType UInt8 name
+		equals:	#UInt8ElementTypeOpenGLRudesheim.
 
 	self
-		assert:	Rudesheim OpenGL ElementType Vector2
-		identicalTo:	Vector2ElementTypeOpenGLRudesheim.
+		assert:	Rudesheim OpenGL ElementType Vector2 name
+		equals:	#Vector2ElementTypeOpenGLRudesheim.
 
 	self
-		assert:	Rudesheim OpenGL ElementType Vector3
-		identicalTo:	Vector3ElementTypeOpenGLRudesheim.
+		assert:	Rudesheim OpenGL ElementType Vector3 name
+		equals:	#Vector3ElementTypeOpenGLRudesheim.
 
 	self
-		assert:	Rudesheim OpenGL ElementType Vector4
-		identicalTo:	Vector4ElementTypeOpenGLRudesheim.
+		assert:	Rudesheim OpenGL ElementType Vector4 name
+		equals:	#Vector4ElementTypeOpenGLRudesheim.
+
+	self
+		assert:	Rudesheim OpenGL ElementType Structure name
+		equals:	#StructureElementTypeOpenGLRudesheim.
 ]

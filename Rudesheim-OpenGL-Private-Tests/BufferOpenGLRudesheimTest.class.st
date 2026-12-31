@@ -67,6 +67,21 @@ BufferOpenGLRudesheimTest >> testMissingMember [
 ]
 
 { #category : 'tests' }
+BufferOpenGLRudesheimTest >> testNamespace [
+	self
+		assert:	Rudesheim OpenGL Buffer IndexRange name
+		equals:	#IndexRangeOpenGLRudesheim.
+
+	self
+		assert:	Rudesheim OpenGL Buffer MemberView name
+		equals:	#MemberViewOpenGLRudesheim.
+
+	self
+		assert:	Rudesheim OpenGL Buffer NormalizedView name
+		equals:	#NormalizedViewOpenGLRudesheim.
+]
+
+{ #category : 'tests' }
 BufferOpenGLRudesheimTest >> testReleaseDeletes [
 	|
 		buffer

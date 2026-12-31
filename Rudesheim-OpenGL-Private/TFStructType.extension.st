@@ -2,7 +2,7 @@ Extension { #name : 'TFStructType' }
 
 { #category : '*Rudesheim-OpenGL-Private' }
 TFStructType >> openGLElementTypeRudesheim [
-	^ StructureElementTypeOpenGLRudesheim
+	^ Rudesheim OpenGL ElementType Structure
 		on:	self
 		names:	#(  ).
 ]

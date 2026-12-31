@@ -10,7 +10,7 @@ WinOpenGLRudesheimTest >> testActivate [
 	self
 		should:
 		[
-			WinOpenGLRudesheim
+			Rudesheim OpenGL OS Win
 				activate:	ExternalAddress null.
 		]
 		raise:	NotYetImplemented.
@@ -21,7 +21,7 @@ WinOpenGLRudesheimTest >> testCurrentHandle [
 	self
 		should:
 		[
-			WinOpenGLRudesheim currentHandle.
+			Rudesheim OpenGL OS Win currentHandle.
 		]
 		raise:	NotYetImplemented.
 ]
@@ -31,7 +31,7 @@ WinOpenGLRudesheimTest >> testDestroy [
 	self
 		should:
 		[
-			WinOpenGLRudesheim
+			Rudesheim OpenGL OS Win
 				destroy:	ExternalAddress null.
 		]
 		raise:	NotYetImplemented.
@@ -42,7 +42,7 @@ WinOpenGLRudesheimTest >> testNewOffscreenHandle [
 	self
 		should:
 		[
-			WinOpenGLRudesheim newOffscreenHandle.
+			Rudesheim OpenGL OS Win newOffscreenHandle.
 		]
 		raise:	NotYetImplemented.
 ]
@@ -50,6 +50,6 @@ WinOpenGLRudesheimTest >> testNewOffscreenHandle [
 { #category : 'tests' }
 WinOpenGLRudesheimTest >> testOpenGLOfWindows [
 	self
-		assert:	WinRudesheim openGL
-		equals:	WinOpenGLRudesheim.
+		assert:	Rudesheim OS Win openGL name
+		equals:	#WinOpenGLRudesheim.
 ]

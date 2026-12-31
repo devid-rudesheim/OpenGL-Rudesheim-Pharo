@@ -10,7 +10,7 @@ OSOpenGLRudesheimTest >> testActivateWithoutContext [
 	self
 		should:
 		[
-			OSOpenGLRudesheim
+			Rudesheim OpenGL OS
 				activate:	ExternalAddress null.
 		]
 		raise:	Rudesheim OpenGL Native Error ContextCreationFailed.
@@ -19,7 +19,7 @@ OSOpenGLRudesheimTest >> testActivateWithoutContext [
 { #category : 'tests' }
 OSOpenGLRudesheimTest >> testCurrentHandle [
 	self
-		assert:	OSOpenGLRudesheim currentHandle
+		assert:	Rudesheim OpenGL OS currentHandle
 		equals:	self context handles first.
 ]
 
@@ -29,16 +29,16 @@ OSOpenGLRudesheimTest >> testDestroyOfTheCurrentContext [
 		handle
 	|
 
-	handle := OSOpenGLRudesheim newOffscreenHandle.
+	handle := Rudesheim OpenGL OS newOffscreenHandle.
 
-	OSOpenGLRudesheim
+	Rudesheim OpenGL OS
 		activate:	handle.
 
-	OSOpenGLRudesheim
+	Rudesheim OpenGL OS
 		destroy:	handle.
 
 	self
-		assert:	OSOpenGLRudesheim currentHandle isNull.
+		assert:	Rudesheim OpenGL OS currentHandle isNull.
 ]
 
 { #category : 'tests' }
@@ -47,11 +47,11 @@ OSOpenGLRudesheimTest >> testNewOffscreenHandle [
 		handle
 	|
 
-	handle := OSOpenGLRudesheim newOffscreenHandle.
+	handle := Rudesheim OpenGL OS newOffscreenHandle.
 
 	self
 		deny:	handle isNull.
 
-	OSOpenGLRudesheim
+	Rudesheim OpenGL OS
 		destroy:	handle.
 ]

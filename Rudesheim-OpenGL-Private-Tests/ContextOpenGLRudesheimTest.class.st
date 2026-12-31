@@ -29,6 +29,13 @@ ContextOpenGLRudesheimTest >> testIsCurrent [
 ]
 
 { #category : 'tests' }
+ContextOpenGLRudesheimTest >> testNamespace [
+	self
+		assert:	Rudesheim OpenGL Context Wrapped name
+		equals:	#WrappedContextOpenGLRudesheim.
+]
+
+{ #category : 'tests' }
 ContextOpenGLRudesheimTest >> testRelease [
 	self context releaseRudesheim.
 

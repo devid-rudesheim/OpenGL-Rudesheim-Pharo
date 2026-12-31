@@ -8,18 +8,18 @@ Class {
 { #category : 'tests' }
 NativeOpenGLRudesheimTest >> testNamespace [
 	self
-		assert:	Rudesheim OpenGL Native Error
-		identicalTo:	ErrorNativeOpenGLRudesheim.
+		assert:	Rudesheim OpenGL Native Error name
+		equals:	#ErrorNativeOpenGLRudesheim.
 
 	self
-		assert:	Rudesheim OpenGL Native Functions
-		identicalTo:	FunctionsNativeOpenGLRudesheim.
+		assert:	Rudesheim OpenGL Native Functions name
+		equals:	#FunctionsNativeOpenGLRudesheim.
 
 	self
-		assert:	Rudesheim OpenGL Native Handle
-		identicalTo:	HandleNativeOpenGLRudesheim.
+		assert:	Rudesheim OpenGL Native Handle name
+		equals:	#HandleNativeOpenGLRudesheim.
 
 	self
-		assert:	Rudesheim OpenGL Native Library
-		identicalTo:	LibraryNativeOpenGLRudesheim.
+		assert:	Rudesheim OpenGL Native Library name
+		equals:	#LibraryNativeOpenGLRudesheim.
 ]

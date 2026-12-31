@@ -2,7 +2,7 @@ Extension { #name : 'FFIStructure' }
 
 { #category : '*Rudesheim-OpenGL-Private' }
 FFIStructure class >> openGLElementTypeRudesheim [
-	^ StructureElementTypeOpenGLRudesheim
+	^ Rudesheim OpenGL ElementType Structure
 		on:
 		(
 			self
