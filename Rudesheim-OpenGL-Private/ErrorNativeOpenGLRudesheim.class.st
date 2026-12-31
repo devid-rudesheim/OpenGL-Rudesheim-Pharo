@@ -37,6 +37,11 @@ ErrorNativeOpenGLRudesheim class >> DrawFailed [
 ]
 
 { #category : 'namespace' }
+ErrorNativeOpenGLRudesheim class >> ForeignContext [
+	^ ForeignContextOpenGLRudesheim.
+]
+
+{ #category : 'namespace' }
 ErrorNativeOpenGLRudesheim class >> FramebufferIncomplete [
 	^ FramebufferIncompleteOpenGLRudesheim.
 ]

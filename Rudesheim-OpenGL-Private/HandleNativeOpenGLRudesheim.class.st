@@ -83,6 +83,13 @@ HandleNativeOpenGLRudesheim >> name [
 				signal:	'the context has been released'.
 		].
 
+	self context isCurrent
+		ifFalse:
+		[
+			Rudesheim OpenGL Native Error ForeignContext
+				signal:	self class name , ' belongs to another context'.
+		].
+
 	^ self names first.
 ]
 

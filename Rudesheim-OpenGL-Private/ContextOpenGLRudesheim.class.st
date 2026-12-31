@@ -71,6 +71,12 @@ ContextOpenGLRudesheim >> handles [
 ]
 
 { #category : 'testing' }
+ContextOpenGLRudesheim >> isCurrent [
+	"wrappers of one context have the same handle"
+	^ OSPlatform current rudesheim openGL currentHandle = self handles first.
+]
+
+{ #category : 'testing' }
 ContextOpenGLRudesheim >> isReleased [
 	^ self handles isEmpty.
 ]
